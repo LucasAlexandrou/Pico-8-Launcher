@@ -1,0 +1,43 @@
+/*
+  Name: Campfire
+  About: A wooden console under the stars, lit from below.
+*/
+:root {
+  --room: #07081a;
+  --room-mid: #1a1838;
+  --room-low: #5a2a26;
+  --room-tint: 0.35;
+  --room-pattern: stars;
+  --room-detail: #ffdcb0;
+  --text: #ffe9cf;
+  --text-dim: #c4a58c;
+  --focus: #ffc02e;
+
+  --deck: #8a4b2d;
+  --deck-light: #c27b4a;
+  --deck-shade: #54291a;
+  --deck-dark: #2e150e;
+  --hole: #0f0605;
+  --deck-text: #1c0a05;
+
+  --key: #3d2019;
+  --key-shade: #190b08;
+  --key-text: #ffe0b8;
+  --play: #ff7a24;
+  --play-shade: #97380f;
+  --play-text: #1c0a05;
+  --play-focus: #ffffff;
+
+  --lcd: #1b100c;
+  --lcd-edge: #2e150e;
+  --lcd-text: #ffb454;
+  --lcd-dim: #c98040;
+
+  --led-off: #54291a;
+  --led-on: #ffec27;
+}
+
+/* Planks: a theme can also change anything else on the page. */
+#deck-front {
+  background: repeating-linear-gradient(var(--deck) 0 calc(15 * var(--u)), var(--deck-shade) 0 calc(16 * var(--u)));
+}

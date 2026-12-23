@@ -1,0 +1,41 @@
+/*
+  Name: Seaside
+  About: Blue sky, slow clouds and a console made of sand.
+*/
+:root {
+  --room: #29adff;
+  --room-mid: #7fd0ff;
+  --room-low: #c6ecff;
+  --room-tint: 0.35;
+  --room-pattern: clouds;
+  --room-detail: #ffffff;
+  --text: #0c1c40;
+  --text-dim: #143a6e;
+  --focus: #7e0f3f;
+
+  --deck: #ffd08a;
+  --deck-light: #ffebc2;
+  --deck-shade: #c98644;
+  --deck-dark: #7a4a1e;
+  --hole: #4a2a10;
+  --deck-text: #0c1c40;
+
+  --key: #fff8ea;
+  --key-shade: #c98644;
+  --key-text: #0c1c40;
+  --play: #ff6b4a;
+  --play-shade: #b03a22;
+  --play-text: #0c1c40;
+  --play-focus: #ffffff;
+
+  --lcd: #10366b;
+  --lcd-edge: #7a4a1e;
+  --lcd-text: #fff8ea;
+  --lcd-dim: #8fcdff;
+
+  --led-off: #7a4a1e;
+  --led-on: #00e436;
+
+  --cart-dim: brightness(.72);
+  --shelf-dim: brightness(.88);
+}

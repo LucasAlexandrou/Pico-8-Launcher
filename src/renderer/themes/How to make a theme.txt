@@ -1,0 +1,36 @@
+HOW TO MAKE A THEME
+
+Every .css file in this folder is a theme, and all of them show in Settings.
+
+1. Copy one of the files, such as pocket.css, and give the copy a new name.
+2. Open the copy in a text editor. Change the Name and About lines at the top.
+3. In the launcher, open Settings and pick your theme.
+4. Change some colours and save. The launcher updates as soon as you save.
+
+midnight.css lists every value with a note on what it colours. Leave a value
+out and your theme uses the one from Midnight.
+
+  --room...    the wall behind everything
+  --text...    writing on the wall
+  --focus      whatever is picked with a controller or the keyboard
+  --deck...    the console
+  --key...     buttons and panels
+  --play...    the main button, and the choice that is on
+  --lcd...     the console's screen, and SPLORE in the Store
+  --led...     the light on the console
+
+--art is a CSS filter for cartridges and other pictures. terminal.css uses it
+to turn them all green. --cart-dim, --cart-hover and --shelf-dim are the same
+for cartridges that are not picked.
+
+--room-pattern can be none, stars, clouds, dots or lines.
+
+You can add any other CSS below the values. campfire.css does this to draw
+wooden planks. Pictures and fonts can sit in this folder too:
+
+  #deck-front { background: url("my-picture.png"); }
+
+A theme cannot use pictures or fonts from the internet.
+
+Changed one of the themes that came with the launcher and want it back? Delete
+the file and start the launcher again.

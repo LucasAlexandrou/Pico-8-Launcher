@@ -1,0 +1,22 @@
+#settings-view {
+  display: grid; grid-template-columns: minmax(400px, 1fr) minmax(360px, 1.1fr); gap: 0 48px;
+  padding: 24px clamp(24px, 4vw, 64px) 0;
+}
+#settings-view .options { overflow-y: auto; padding: 4px 12px 40px 4px; scrollbar-color: var(--text-dim) transparent; }
+#settings-view section + section { margin-top: 28px; }
+#settings-view h2 { font: inherit; font-size: 33px; line-height: 40px; }
+#settings-view .choices { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+#settings-view .choice { padding: 6px 14px; color: var(--key-text); background: var(--key); }
+#settings-view .choice:hover { box-shadow: inset 0 0 0 2px var(--text-dim); }
+#settings-view .choice[aria-checked="true"] { background: var(--play); color: var(--play-text); }
+#settings-view .choice:has(.swatch) { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; }
+/* A tiny room, console, screen and Play button. */
+.swatch { filter: var(--art); position: relative; width: 64px; height: 44px; overflow: hidden; background: linear-gradient(var(--room) 50%, var(--room-mid) 50%); }
+.swatch b { position: absolute; }
+.swatch b:first-child { inset: 20px 6px 0; background: var(--deck); border-top: 4px solid var(--deck-shade); }
+.swatch b:last-child { left: 12px; top: 28px; width: 24px; height: 12px; background: var(--lcd); box-shadow: 28px 0 0 -2px var(--play); }
+#settings-view .about { margin-top: 8px; color: var(--text-dim); max-width: 60ch; }
+#settings-view .path { overflow-wrap: anywhere; }
+.preview .screen { position: relative; width: 100%; max-height: calc(100vh - 200px); overflow: hidden; background: #000; }
+.preview canvas { position: absolute; }
+.preview img { position: absolute; inset: 0; width: 100%; height: 100%; }

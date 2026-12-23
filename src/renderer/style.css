@@ -1,0 +1,128 @@
+@font-face { font-family: "Departure Mono"; src: url("fonts/departure-mono.woff2") format("woff2"); }
+
+/* --u is one cartridge pixel on screen. The whole deck is measured in it, so the
+   console and the cartridges share one pixel grid. games.js keeps it whole. */
+:root { --u: 2px; --bar: 48px; --guide-h: 40px; --deck-h: 210px; }
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: var(--room); color: var(--text);
+  font: 22px/28px "Departure Mono", monospace;
+  -webkit-font-smoothing: none; user-select: none;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+header {
+  position: absolute; inset: 0 0 auto; height: var(--bar); z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; padding: 0 24px;
+}
+header nav { display: flex; gap: 28px; flex: none; }
+#exit:focus-visible { color: var(--focus); }
+header button { height: 36px; color: var(--text-dim); }
+header button:hover { color: var(--text); }
+.tab[aria-current] { color: var(--text); box-shadow: inset 0 -4px var(--play); }
+
+main { position: absolute; inset: 0 0 var(--guide-h); }
+main > section { position: absolute; inset: 0; }
+
+/* What each button does. guide.js fills it. */
+#guide {
+  position: absolute; inset: auto 0 0; height: var(--guide-h); padding: 0 24px; z-index: 10; list-style: none;
+  display: flex; align-items: center; gap: 24px; overflow: hidden; white-space: nowrap;
+  background: var(--room); color: var(--text-dim);
+}
+#guide li { display: flex; align-items: center; gap: 8px; flex: none; }
+#guide li:last-child:not(:first-child) { margin-left: auto; }
+#guide kbd { font: inherit; line-height: 26px; padding: 0 7px; background: var(--text); color: var(--room); }
+#guide .dpad {
+  width: 27px; height: 27px; background: var(--text);
+  clip-path: polygon(33.3% 0, 66.7% 0, 66.7% 33.3%, 100% 33.3%, 100% 66.7%, 66.7% 66.7%, 66.7% 100%, 33.3% 100%, 33.3% 66.7%, 0 66.7%, 0 33.3%, 33.3% 33.3%);
+}
+#guide .dpad.lr { background: linear-gradient(90deg, var(--text) 33.3%, var(--deck-dark) 33.3% 66.7%, var(--text) 66.7%); }
+#guide .dpad.ud { background: linear-gradient(var(--text) 33.3%, var(--deck-dark) 33.3% 66.7%, var(--text) 66.7%); }
+#store-view, #settings-view { top: var(--bar); }
+
+#backdrop, #dust { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+#dust { z-index: 5; filter: var(--art); }
+
+/* Cartridges. Each sits at the centre of the stage and is moved by games.js. */
+#carts { position: absolute; inset: 0; z-index: 2; overflow: hidden; }
+.cart {
+  position: absolute; left: 50%; top: var(--cart-top);
+  width: calc(160 * var(--u)); height: calc(205 * var(--u)); margin-left: calc(-80 * var(--u));
+  transition: transform 240ms cubic-bezier(.2, .8, .2, 1), opacity 240ms;
+}
+.cart img {
+  display: block; width: 100%; height: 100%; image-rendering: pixelated; -webkit-user-drag: none;
+  filter: var(--art) drop-shadow(calc(3 * var(--u)) calc(3 * var(--u)) 0 rgb(0 0 0 / .45));
+}
+.cart:not([aria-selected="true"]) img { filter: var(--cart-dim); }
+.cart:not([aria-selected="true"]):hover img { filter: var(--cart-hover); }
+#games-view:not([data-state="browse"]) .cart:not([aria-selected="true"]) { opacity: 0; pointer-events: none; }
+
+/* The deck is two layers with the cartridges between them. */
+#deck-back, #deck-front { position: absolute; left: 50%; width: calc(344 * var(--u)); margin-left: calc(-172 * var(--u)); }
+#deck-back {
+  bottom: var(--deck-h); height: calc(12 * var(--u)); z-index: 1; background: var(--deck-light);
+  clip-path: polygon(calc(6*var(--u)) 0, calc(100% - 6*var(--u)) 0, calc(100% - 6*var(--u)) calc(2*var(--u)), calc(100% - 4*var(--u)) calc(2*var(--u)), calc(100% - 4*var(--u)) calc(6*var(--u)), calc(100% - 2*var(--u)) calc(6*var(--u)), calc(100% - 2*var(--u)) 100%, calc(2*var(--u)) 100%, calc(2*var(--u)) calc(6*var(--u)), calc(4*var(--u)) calc(6*var(--u)), calc(4*var(--u)) calc(2*var(--u)), calc(6*var(--u)) calc(2*var(--u)));
+}
+.hole {
+  position: absolute; left: 50%; bottom: 0; width: calc(170 * var(--u)); height: calc(8 * var(--u));
+  margin-left: calc(-85 * var(--u)); background: var(--hole);
+  border: solid var(--deck-shade); border-width: var(--u) var(--u) 0;
+}
+#deck-front { bottom: 0; height: var(--deck-h); z-index: 3; background: var(--deck); }
+.lip { height: calc(3 * var(--u)); background: var(--deck-light); border-bottom: var(--u) solid var(--deck-shade); }
+.panel {
+  height: calc(100% - 3 * var(--u)); display: flex; align-items: center; justify-content: space-between;
+  padding: 0 calc(10 * var(--u)); border: solid var(--deck-shade); border-width: 0 calc(2 * var(--u));
+}
+.pair { width: calc(54 * var(--u)); display: flex; align-items: center; justify-content: space-between; }
+
+.key {
+  position: relative; width: calc(24 * var(--u)); height: calc(24 * var(--u)); display: grid; place-items: center;
+  background: var(--key); color: var(--key-text); font-size: calc(11 * var(--u)); line-height: 1;
+  box-shadow: 0 calc(3 * var(--u)) 0 var(--key-shade);
+  clip-path: polygon(calc(2*var(--u)) 0, calc(100% - 2*var(--u)) 0, calc(100% - 2*var(--u)) var(--u), calc(100% - var(--u)) var(--u), calc(100% - var(--u)) calc(2*var(--u)), 100% calc(2*var(--u)), 100% calc(100% + 1*var(--u)), calc(100% - var(--u)) calc(100% + 1*var(--u)), calc(100% - var(--u)) calc(100% + 2*var(--u)), calc(100% - 2*var(--u)) calc(100% + 2*var(--u)), calc(100% - 2*var(--u)) calc(100% + 3*var(--u)), calc(2*var(--u)) calc(100% + 3*var(--u)), calc(2*var(--u)) calc(100% + 2*var(--u)), var(--u) calc(100% + 2*var(--u)), var(--u) calc(100% + 1*var(--u)), 0 calc(100% + 1*var(--u)), 0 calc(2*var(--u)), var(--u) calc(2*var(--u)), var(--u) var(--u), calc(2*var(--u)) var(--u));
+}
+.key:active, .key.down { transform: translateY(calc(2 * var(--u))); box-shadow: 0 var(--u) 0 var(--key-shade); }
+.key:disabled { opacity: .45; cursor: default; }
+.key:focus-visible { outline: 0; color: var(--focus); }
+.key.wide { width: calc(40 * var(--u)); color: var(--play-text); background: var(--play); box-shadow: 0 calc(3 * var(--u)) 0 var(--play-shade); }
+.key.wide:active, .key.wide.down { box-shadow: 0 var(--u) 0 var(--play-shade); }
+
+.key.wide:focus-visible { color: var(--play-focus); }
+.arrow { width: calc(8 * var(--u)); height: calc(10 * var(--u)); background: currentColor; }
+.arrow.left { clip-path: polygon(100% 0, 75% 0, 75% 10%, 50% 10%, 50% 20%, 25% 20%, 25% 40%, 0 40%, 0 60%, 25% 60%, 25% 80%, 50% 80%, 50% 90%, 75% 90%, 75% 100%, 100% 100%); }
+.arrow.right { clip-path: polygon(0 0, 25% 0, 25% 10%, 50% 10%, 50% 20%, 75% 20%, 75% 40%, 100% 40%, 100% 60%, 75% 60%, 75% 80%, 50% 80%, 50% 90%, 25% 90%, 25% 100%, 0 100%); }
+
+#lcd {
+  width: calc(200 * var(--u)); height: calc(60 * var(--u)); padding: calc(5 * var(--u)) calc(8 * var(--u));
+  background: var(--lcd); color: var(--lcd-text); border: calc(2 * var(--u)) solid var(--lcd-edge);
+  font-size: calc(11 * var(--u)); line-height: calc(15 * var(--u)); text-transform: uppercase;
+}
+#lcd > div { height: calc(15 * var(--u)); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#lcd-sub, #lcd-foot { color: var(--lcd-dim); }
+#lcd-foot { display: flex; justify-content: space-between; }
+#led { width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--led-off); outline: var(--u) solid var(--deck-dark); }
+[data-state="playing"] #led, [data-state="starting"] #led { background: var(--led-on); }
+[data-state="starting"] #led { animation: blink 240ms steps(2, jump-none) infinite; }
+@keyframes blink { from { background: var(--led-off); } }
+
+#notice {
+  position: absolute; z-index: 6; top: calc(var(--bar) + 4px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 48px); padding: 6px 16px; display: flex; gap: 20px; align-items: center;
+  background: var(--deck-light); color: var(--deck-text); border-bottom: 4px solid var(--play);
+}
+#notice button { flex: none; padding: 4px 12px; background: var(--key); color: var(--key-text); }
+
+#empty { position: absolute; z-index: 2; left: 50%; top: calc(var(--bar) + 5vh); transform: translateX(-50%); width: min(720px, calc(100% - 48px)); }
+#empty h1 { font-size: 44px; line-height: 56px; font-weight: 400; }
+#empty ul { list-style: none; padding: 0; margin: 16px 0 24px; }
+#empty li { color: var(--focus); overflow-wrap: anywhere; user-select: text; }
+#empty button { padding: 8px 16px; background: var(--play); color: var(--play-text); }
+
+@media (prefers-reduced-motion: reduce) { .cart { transition-duration: 1ms; } #led { animation: none !important; } }

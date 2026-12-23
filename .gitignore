@@ -1,0 +1,14 @@
+node_modules/
+dist/
+
+# Players' own files. PICO-8 must never be added to this repository.
+/PICO-8/
+/Games/
+/Themes/
+pico8.exe
+pico8.dat
+pico8_dyn
+pico8_64
+SDL2.dll
+*-log.txt
+.env*

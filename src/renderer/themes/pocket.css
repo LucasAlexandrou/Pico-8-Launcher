@@ -1,0 +1,41 @@
+/*
+  Name: Pocket
+  About: A pale handheld from 1989, with a green screen.
+*/
+:root {
+  --room: #efeadb;
+  --room-mid: #ddd6c3;
+  --room-low: #c9c1ab;
+  --room-tint: 0.25;
+  --room-pattern: dots;
+  --room-detail: #c9c1ab;
+  --text: #26253a;
+  --text-dim: #5d5a63;
+  --focus: #9b2257;
+
+  --deck: #c4c0b6;
+  --deck-light: #e4e0d6;
+  --deck-shade: #8f8a80;
+  --deck-dark: #6b675f;
+  --hole: #26253a;
+  --deck-text: #26253a;
+
+  --key: #faf6ea;
+  --key-shade: #8f8a80;
+  --key-text: #26253a;
+  --play: #9b2257;
+  --play-shade: #5c1234;
+  --play-text: #fff1e8;
+  --play-focus: #ffccaa;
+
+  --lcd: #a3b83a;
+  --lcd-edge: #4b4a5a;
+  --lcd-text: #1e3410;
+  --lcd-dim: #3d5a1c;
+
+  --led-off: #5c1234;
+  --led-on: #ff004d;
+
+  --cart-dim: brightness(.8) saturate(.45);
+  --shelf-dim: brightness(.92) saturate(.6);
+}

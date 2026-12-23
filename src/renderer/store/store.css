@@ -1,0 +1,49 @@
+/* Colours come from the theme file. store.js works out where everything on the wall goes. */
+#store-view { overflow: hidden; }
+#store-sky { position: absolute; inset: 0; width: 100%; height: calc(100% - 48px); image-rendering: pixelated; pointer-events: none; }
+.store-wall { position: absolute; inset: 8px 24px 56px; }
+
+.splore {
+  position: absolute; display: grid; align-content: center; justify-items: center; gap: 12px; overflow: hidden;
+  background: var(--lcd); color: var(--lcd-text); border: 8px solid var(--deck); outline-offset: 4px;
+  box-shadow: inset 0 0 0 4px var(--deck-shade), 0 8px 0 var(--deck-shade);
+}
+#store-port { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.splore span { position: relative; }
+.splore-name { font-size: 88px; line-height: 88px; }
+.splore-state { padding: 6px 16px; background: var(--play); color: var(--play-text); }
+.splore[data-size="small"] { gap: 4px; border-width: 4px; }
+.splore[data-size="small"] .splore-name { font-size: 55px; line-height: 55px; }
+.splore[data-size="large"] { gap: 24px; }
+.splore[data-size="large"] .splore-name { font-size: 132px; line-height: 132px; }
+.splore:focus-visible, [data-device="keys"] .splore:hover { border-color: var(--deck-light); }
+.splore:focus-visible { outline: 4px solid var(--focus); }
+.splore:active .splore-state { background: var(--play-shade); }
+.splore[aria-disabled="true"] { cursor: default; }
+
+.store-cart { position: absolute; }
+.store-cart:focus-visible { outline: 0; z-index: 1; }
+.store-cart .float { display: block; position: relative; height: 100%; animation: float 4.4s steps(1, end) var(--wait) infinite; }
+.store-cart canvas {
+  display: block; width: 100%; height: 100%;
+  filter: var(--shelf-dim);
+}
+[data-device="keys"] .store-cart:hover canvas, .store-cart:focus-visible canvas { filter: var(--art); }
+.store-cart:focus-visible .float { animation: none; outline: 4px solid var(--focus); outline-offset: 3px; }
+/* The tick for games already in Your Games. */
+.tick { position: absolute; right: 4px; bottom: 4px; width: 28px; height: 28px; background: var(--play); }
+.tick::after {
+  content: ""; position: absolute; inset: 6px 4px; background: var(--play-text);
+  clip-path: polygon(0 50%, 20% 50%, 20% 62%, 40% 62%, 40% 50%, 60% 50%, 60% 25%, 80% 25%, 80% 0, 100% 0, 100% 37%, 80% 37%, 80% 62%, 60% 62%, 60% 87%, 40% 87%, 40% 100%, 20% 100%, 20% 87%, 0 87%);
+}
+@keyframes float { 0%, 100% { transform: none; } 25% { transform: translateY(-2px); } 50% { transform: translateY(-4px); } 75% { transform: translateY(-2px); } }
+.idle .float { animation-play-state: paused; }
+
+.store-foot { position: absolute; inset: auto 24px 0; height: 48px; display: flex; align-items: center; gap: 20px; }
+.store-about { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.store-about strong { font-weight: 400; margin-right: 20px; }
+.store-about span, .store-count { color: var(--text-dim); }
+.store-foot button { padding: 4px 14px; background: var(--key); color: var(--key-text); }
+.store-foot button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--text-dim); }
+.store-foot button:disabled { opacity: .45; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .store-cart .float { animation: none; } }

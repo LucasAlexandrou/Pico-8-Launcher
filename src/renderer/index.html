@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline' file:; font-src 'self' file:">
+<title>Pico 8 Game Launcher</title>
+<link rel="stylesheet" href="themes/midnight.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="store/store.css">
+<link rel="stylesheet" href="settings/settings.css">
+<script src="theme.js"></script>
+</head>
+<body data-device="keys">
+<header>
+  <nav>
+    <button class="tab" data-view="games" aria-current="page">Your Games</button>
+    <button class="tab" data-view="store">Store</button>
+    <button class="tab" data-view="settings">Settings</button>
+  </nav>
+  <button id="exit">Exit</button>
+</header>
+
+<main>
+  <section id="games-view" aria-label="Your Games">
+    <canvas id="backdrop" aria-hidden="true"></canvas>
+    <div id="notice" role="alert" hidden><p></p><button id="notice-action" hidden></button></div>
+
+    <div id="empty" hidden>
+      <h1>No cartridges yet</h1>
+      <p>Put .p8.png files in this folder and they will show up here:</p>
+      <ul id="empty-folders"></ul>
+      <button id="empty-open">Open Games folder</button>
+    </div>
+
+    <div id="deck-back" aria-hidden="true"><div class="hole"></div></div>
+    <div id="carts" role="listbox" aria-label="Cartridges"></div>
+    <div id="deck-front">
+      <div class="lip" aria-hidden="true"></div>
+      <div class="panel">
+        <div class="pair">
+          <button id="prev" class="key" aria-label="Previous cartridge"><i class="arrow left"></i></button>
+          <button id="next" class="key" aria-label="Next cartridge"><i class="arrow right"></i></button>
+        </div>
+        <div id="lcd" aria-live="polite">
+          <div id="lcd-title"></div>
+          <div id="lcd-sub"></div>
+          <div id="lcd-foot"><span id="lcd-state"></span><span id="lcd-count"></span></div>
+        </div>
+        <div class="pair">
+          <i id="led" aria-hidden="true"></i>
+          <button id="play" class="key wide">Play</button>
+        </div>
+      </div>
+    </div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+  </section>
+
+  <section id="store-view" aria-label="Store" hidden></section>
+  <section id="settings-view" aria-label="Settings" hidden></section>
+</main>
+<ul id="guide" aria-label="Buttons"></ul>
+<script src="sound.js"></script>
+<script src="music.js"></script>
+<script src="backdrop.js"></script>
+<script src="guide.js"></script>
+<script src="games.js"></script>
+<script src="store/store.js"></script>
+<script src="settings/preview.js"></script>
+<script src="settings/settings.js"></script>
+<script src="input.js"></script>
+</body>
+</html>

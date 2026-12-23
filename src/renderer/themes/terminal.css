@@ -1,0 +1,47 @@
+/*
+  Name: Terminal
+  About: One green phosphor, and nothing else.
+*/
+:root {
+  --room: #000000;
+  --room-mid: #021a0c;
+  --room-low: #06401f;
+  --room-tint: 0;
+  --room-pattern: lines;
+  --room-detail: #000000;
+  --text: #7dffa8;
+  --text-dim: #3cc06c;
+  --focus: #9dffbe;
+
+  --deck: #06160c;
+  --deck-light: #0f3a1f;
+  --deck-shade: #1f8a47;
+  --deck-dark: #0b2c18;
+  --hole: #000000;
+  --deck-text: #7dffa8;
+
+  --key: #0b2c18;
+  --key-shade: #1f8a47;
+  --key-text: #7dffa8;
+  --play: #35dc72;
+  --play-shade: #13733a;
+  --play-text: #00170a;
+  --play-focus: #00170a;
+
+  --lcd: #000000;
+  --lcd-edge: #1f8a47;
+  --lcd-text: #7dffa8;
+  --lcd-dim: #3cc06c;
+
+  --led-off: #0b2c18;
+  --led-on: #7dffa8;
+
+  /* Turns any picture into shades of --text. The first brightness sets how bright it is. */
+  --art: grayscale(1) brightness(.7) sepia(1) hue-rotate(85deg) saturate(2);
+  --cart-dim: grayscale(1) brightness(.35) sepia(1) hue-rotate(85deg) saturate(2);
+  --cart-hover: grayscale(1) brightness(.52) sepia(1) hue-rotate(85deg) saturate(2);
+  --shelf-dim: grayscale(1) brightness(.42) sepia(1) hue-rotate(85deg) saturate(2);
+}
+
+/* Bright green writing would be lost on the green Play button, so light up the button instead. */
+.key.wide:focus-visible { background: var(--focus); }

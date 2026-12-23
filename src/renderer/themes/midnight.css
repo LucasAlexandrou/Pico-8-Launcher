@@ -1,0 +1,43 @@
+/*
+  Name: Midnight
+  About: The original. Dark blue room, grey console, PICO-8 colours.
+*/
+:root {
+  --room: #000000;          /* top of the backdrop */
+  --room-mid: #1d2b53;      /* its middle */
+  --room-low: #1d2b53;      /* its bottom, before the cartridge colours it */
+  --room-tint: 0.6;         /* how much of the bottom comes from the cartridge, 0 to 1 */
+  --room-pattern: none;     /* none, stars, clouds, dots or lines */
+  --room-detail: #fff1e8;   /* the colour of that pattern */
+  --text: #fff1e8;
+  --text-dim: #c2c3c7;
+  --focus: #ffec27;
+
+  --deck: #c2c3c7;
+  --deck-light: #fff1e8;
+  --deck-shade: #83769c;
+  --deck-dark: #5f574f;
+  --hole: #000000;
+  --deck-text: #000000;     /* messages, written on --deck-light */
+
+  --key: #1d2b53;
+  --key-shade: #000000;
+  --key-text: #fff1e8;
+  --play: #ff004d;
+  --play-shade: #7e2553;
+  --play-text: #fff1e8;
+  --play-focus: #ffec27;    /* the word on Play when it is picked with the keyboard */
+
+  --lcd: #1d2b53;
+  --lcd-edge: #5f574f;
+  --lcd-text: #fff1e8;
+  --lcd-dim: #83a5ff;
+
+  --led-off: #7e2553;
+  --led-on: #00e436;
+
+  --art: brightness(1);          /* a CSS filter for every picture: cartridges, dust, theme samples */
+  --cart-dim: brightness(.55);   /* cartridges that are not picked in Your Games */
+  --cart-hover: brightness(.8);  /* the same ones with the mouse over them */
+  --shelf-dim: brightness(.75);  /* and in the Store */
+}

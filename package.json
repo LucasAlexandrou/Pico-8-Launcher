@@ -1,0 +1,57 @@
+{
+  "name": "pico8-launcher",
+  "version": "0.1.0",
+  "description": "A frontend for PICO-8 on Windows and Linux. Needs your own copy of PICO-8.",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "build:win": "electron-packager . --platform=win32 --arch=x64 --out=dist --overwrite --ignore=^/dist --ignore=^/test --ignore=^/PICO-8 --ignore=^/Games --ignore=^/screenshots --ignore=^/native --ignore=^/build --ignore=^/node_modules --ignore=^/README --ignore=^/LICENSE --ignore=^/docs --ignore=^/.gitattributes --ignore=^/THIRD-PARTY --ignore=^/.gitignore --asar.unpackDir=src/effects",
+    "build:linux": "electron-packager . --platform=linux --arch=x64 --out=dist --overwrite --ignore=^/dist --ignore=^/test --ignore=^/PICO-8 --ignore=^/Games --ignore=^/screenshots --ignore=^/native --ignore=^/build --ignore=^/node_modules --ignore=^/README --ignore=^/LICENSE --ignore=^/docs --ignore=^/.gitattributes --ignore=^/THIRD-PARTY --ignore=^/.gitignore --asar.unpackDir=src/effects",
+    "build:appimage": "electron-builder --linux AppImage --x64 --publish never && node build/trim-appimage.js",
+    "release": "npm run build:win && npm run build:appimage && node build/release.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.1",
+    "playwright-core": "^1.66.1"
+  },
+  "build": {
+    "appId": "io.github.pico8launcher",
+    "productName": "Pico 8 Game Launcher",
+    "npmRebuild": false,
+    "toolsets": {
+      "appimage": "1.0.2"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!src/effects/helper/*.dll",
+      "!src/effects/helper/*.exe"
+    ],
+    "extraFiles": [
+      "THIRD-PARTY-NOTICES.md",
+      "THIRD-PARTY-LICENSES.txt",
+      "LICENSE"
+    ],
+    "asarUnpack": [
+      "src/effects/**/*"
+    ],
+    "linux": {
+      "target": "AppImage",
+      "category": "Game",
+      "icon": "build/icon.png",
+      "executableName": "pico8-launcher"
+    },
+    "appImage": {
+      "artifactName": "Pico8-Launcher.${ext}"
+    },
+    "publish": null,
+    "afterPack": "build/after-pack.js"
+  }
+}
