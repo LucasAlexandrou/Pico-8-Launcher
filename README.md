@@ -4,7 +4,7 @@ A frontend for [PICO-8](https://www.lexaloffle.com/pico-8.php) on Windows, Linux
 
 **You need your own purchased copy of PICO-8.** The launcher uses it to run every game. PICO-8 is not included here and cannot be downloaded from here.
 
-![Your Games, with Penguin Dodger ready to play](docs/images/games.png)
+![Your Games, with Penguin Dodger ready to play and more cartridges beside it](docs/images/themes/midnight.png)
 
 This is an unofficial fan project. It is not made, endorsed or supported by Lexaloffle Games.
 
@@ -17,7 +17,33 @@ This is an unofficial fan project. It is not made, endorsed or supported by Lexa
 
 | Store | Settings |
 |---|---|
-| ![The Store, with SPLORE in the middle](docs/images/store.png) | ![Settings, with a preview of the shader and overlay](docs/images/settings.png) |
+| ![The Store, with SPLORE in the middle and games around it](docs/images/store-splore.png) | ![Settings, with a preview of the shader and overlay](docs/images/settings.png) |
+
+## Themes
+
+Five come with the launcher, and you can [make your own](#make-your-own-theme). Midnight, the default, is in the picture at the top.
+
+| Pocket | Seaside |
+|---|---|
+| ![The Pocket theme, pale with a green screen](docs/images/themes/pocket.png) | ![The Seaside theme, with blue sky and clouds](docs/images/themes/seaside.png) |
+| **Campfire** | **Terminal** |
+| ![The Campfire theme, a wooden console under the stars](docs/images/themes/campfire.png) | ![The Terminal theme, all in green](docs/images/themes/terminal.png) |
+
+## Shaders and overlays
+
+A shader changes how the picture looks, and an overlay fills the space around it. Mix any of the 8 shaders with any of the 8 overlays, or turn either one off. These are real games running in PICO-8:
+
+| CRT + Living room TV | Arcade monitor + Arcade cabinet |
+|---|---|
+| ![Penguin Dodger on a wooden television](docs/images/effects/crt-living-room-tv.jpg) | ![Cattle Crisis in an arcade cabinet](docs/images/effects/arcade-monitor-arcade-cabinet.jpg) |
+| **Handheld LCD + Handheld** | **Smooth edges + Night meadow** |
+| ![Super Hat Girl on a handheld](docs/images/effects/handheld-lcd-handheld.jpg) | ![Snekburd in front of a night meadow](docs/images/effects/smooth-edges-night-meadow.jpg) |
+| **Scanlines + Dark room** | **Worn tape + Deep space** |
+| ![Crimson Night in a dark frame](docs/images/effects/scanlines-dark-room.jpg) | ![Cryomancer among stars and planets](docs/images/effects/worn-tape-deep-space.jpg) |
+| **Amber monitor + Home computer** | **Pocket green + Night stripes** |
+| ![Little Town on an old amber computer](docs/images/effects/amber-monitor-home-computer.jpg) | ![Top Speed in four shades of green](docs/images/effects/pocket-green-night-stripes.jpg) |
+
+Penguin Dodger is the only game that comes with the launcher. The others in these pictures were found in SPLORE and belong to their authors, who are named in the [credits](#credits).
 
 ## What is included
 
@@ -92,7 +118,7 @@ This is an early version, and v0.1 has not been tested on a real Steam Deck yet.
 
 ## Made by AI
 
-Everything in the launcher was created by AI, directed by LucasAlexandrou. That includes all of its code, images, overlays, shaders, themes, music, sounds and text, this page too.
+Everything in the launcher was created by AI, directed by LucasAlexandrou. That includes all of its code, images, overlays, shaders, themes, music, sounds and text, this page too. The games shown in the pictures are not part of the launcher.
 
 The exceptions are the parts made by other people, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), and the game Penguin Dodger, which is LucasAlexandrou's own.
 
@@ -100,6 +126,7 @@ The exceptions are the parts made by other people, listed in [THIRD-PARTY-NOTICE
 
 - **[Lexaloffle Games](https://www.lexaloffle.com)** makes PICO-8 and SPLORE. Please support them by [buying PICO-8](https://www.lexaloffle.com/pico-8.php). PICO-8 is their trademark.
 - **[Slot](https://github.com/slot-cfw/slot)**, started by [Brandon Kowalski](https://github.com/BrandonKowalski), inspired the look of the frontend.
+- **The games in the pictures:** Cattle Crisis by Lazy Devs, Crimson Night by Fictionity, Cryomancer by Suezou, Humbox and Little Town by Milena Sorokina, Picatto by Doriencey, Snekburd by Werxzy, and Super Hat Girl and Top Speed by Benvium. The Store picture shows more games from SPLORE. All of them belong to their authors. You can play them through SPLORE.
 - **[Departure Mono](https://departuremono.com)** by Helena Zhang is the font.
 - **[Electron](https://www.electronjs.org)** and **[stb_image](https://github.com/nothings/stb)** are used to build it.
 
